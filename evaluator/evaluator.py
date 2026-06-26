@@ -8,9 +8,7 @@ Agent 评测模块
 - 这个模块可以写进简历，展示你懂评测方法论
 """
 
-import json
 import time
-from typing import Optional
 from dataclasses import dataclass, field
 
 
@@ -124,7 +122,6 @@ class AgentEvaluator:
         tp = 0
 
         for pred in predicted:
-            found = False
             for j, exp in enumerate(expected):
                 if j in matched_expected:
                     continue
@@ -134,14 +131,12 @@ class AgentEvaluator:
                     if self._keyword_match(pred, exp):
                         matched_expected.add(j)
                         tp += 1
-                        found = True
                         break
                 else:
                     # 精确匹配
                     if pred.strip().lower() == exp.strip().lower():
                         matched_expected.add(j)
                         tp += 1
-                        found = True
                         break
 
         fp = len(predicted) - tp    # 误报

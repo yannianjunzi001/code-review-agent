@@ -4,9 +4,7 @@
 将 Agent 的审查结果转换为人类可读的格式（Markdown / JSON）
 """
 
-import json
 from datetime import datetime
-from typing import Optional
 
 
 class ReportGenerator:
@@ -38,8 +36,8 @@ class ReportGenerator:
         steps = result.get("steps_taken", 0)
         tool_calls = result.get("tool_calls", [])
 
-        lines.append(f"| 项目 | 值 |")
-        lines.append(f"|------|-----|")
+        lines.append("| 项目 | 值 |")
+        lines.append("|------|-----|")
         lines.append(f"| 审查文件 | `{file_info}` |")
         lines.append(f"| 审查耗时 | {elapsed}s |")
         lines.append(f"| 推理步数 | {steps} |")
@@ -168,8 +166,8 @@ class ReportGenerator:
         # 汇总统计
         lines.append("## 📊 汇总统计")
         lines.append("")
-        lines.append(f"| 指标 | 值 |")
-        lines.append(f"|------|-----|")
+        lines.append("| 指标 | 值 |")
+        lines.append("|------|-----|")
         lines.append(f"| 审查文件数 | {summary.get('total_files', 0)} |")
         lines.append(f"| 成功 | {summary.get('success_count', 0)} |")
         lines.append(f"| 失败 | {summary.get('error_count', 0)} |")

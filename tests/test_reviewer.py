@@ -10,11 +10,11 @@
 
 import json
 import pytest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 from agent.tools import check_code_style, check_security, check_complexity
 from report.generator import ReportGenerator
-from evaluator.evaluator import AgentEvaluator, TestCase
+from evaluator.evaluator import AgentEvaluator
 
 
 # ============================================================
